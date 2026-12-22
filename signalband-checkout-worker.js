@@ -4,6 +4,8 @@ const products = [
   {field: "rugged", name: "Rugged Watch", cents: 30000}
 ];
 
+function serviceChargePercent() { return 3; }
+
 function ready(env) {
   return Boolean(env.SQUARE_ACCESS_TOKEN && env.SQUARE_LOCATION_ID &&
     /^(0|[1-9][0-9]{0,6})$/.test(String(env.SHIPPING_CENTS ?? "")));
@@ -23,7 +25,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname !== "/api/team-checkout") return new Response("Not found", {status: 404});
     if (request.method === "GET") {
-      return Response.json({ready: ready(env)}, {headers: {"Cache-Control": "no-store"}});
+      return Response.json({ready: ready(env), serviceChargePercent: serviceChargePercent()}, {headers: {"Cache-Control": "no-store"}});
     }
     if (request.method !== "POST") return new Response("Method not allowed", {status: 405});
     if (request.headers.get("Origin") !== url.origin) return page("Open checkout from the SignalBand store.", 403);
@@ -60,6 +62,14 @@ export default {
       };
     }
     try {
+      const rate = serviceChargePercent();
+      const serviceCharges = rate > 0 ? [{
+        name: "Checkout service charge",
+        percentage: String(rate),
+        scope: "ORDER",
+        calculation_phase: "SUBTOTAL_PHASE",
+        taxable: false
+      }] : [];
       const square = await fetch("https://connect.squareup.com/v2/online-checkout/payment-links", {
         method: "POST",
         headers: {
@@ -72,6 +82,7 @@ export default {
           order: {
             location_id: env.SQUARE_LOCATION_ID,
             line_items: lines,
+            service_charges: serviceCharges,
             pricing_options: {auto_apply_taxes: true}
           },
           checkout_options: options
