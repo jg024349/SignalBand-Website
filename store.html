@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop SignalBand Watches & Software</title>
+  <meta name="description" content="Shop SignalBand Standard Watches, Rugged Watches, and one-time software ownership. No yearly software subscription.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="SignalBand LLC">
+  <link rel="canonical" href="https://signalbandllc.com/store.html">
+  <link rel="icon" href="sb-mark-web.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SignalBand">
+  <meta property="og:title" content="Shop SignalBand">
+  <meta property="og:description" content="Choose SignalBand watches and software for your team.">
+  <meta property="og:url" content="https://signalbandllc.com/store.html">
+  <meta property="og:image" content="https://signalbandllc.com/watch-call-screen.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;650;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=store-2">
+</head>
+<body class="store-page">
+  <header class="site-header" aria-label="SignalBand">
+    <a class="brand" href="index.html" aria-label="SignalBand home">
+      <img src="sb-mark-web.png" alt="" aria-hidden="true">
+      <span>SignalBand</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation"><span class="menu-icon" aria-hidden="true">&#9776;</span></button>
+    <nav id="main-navigation" aria-label="Main navigation">
+      <a href="index.html#why">Why</a>
+      <a href="index.html#works">How it works</a>
+      <a href="demo.html">Demo</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="store.html" aria-current="page">Store</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="store-hero">
+      <div class="store-hero-content">
+        <p class="eyebrow">The SignalBand shop</p>
+        <h1>Get your team<br>game ready.</h1>
+        <p>Choose the watches and software that fit your team. Own the software with a one-time purchase and get free updates for the life of the product.</p>
+        <a class="button primary" href="#store-products">Shop the system</a>
+      </div>
+      <div class="store-hero-image">
+        <img src="watch-call-screen.png" alt="SignalBand pitch call displayed on a player watch">
+      </div>
+    </section>
+
+    <section class="store-benefits" aria-label="SignalBand benefits">
+      <span>No yearly software subscription</span>
+      <span>Works without internet or cellular service</span>
+      <span>Free software updates for life of product</span>
+    </section>
+
+    <section class="store-products" id="store-products" aria-labelledby="store-heading">
+      <div class="store-section-heading">
+        <p class="eyebrow">Shop SignalBand</p>
+        <h2 id="store-heading">Choose your setup.</h2>
+        <p>Start with software ownership, then add the watches your team needs.</p>
+      </div>
+      <form id="team-order" action="/api/team-checkout" method="post" target="_blank" rel="noopener"><div class="store-product-grid">
+        <article class="store-product-card store-software-card">
+          <div class="store-product-image software-product-image">
+            <img src="app-defense.PNG" alt="SignalBand app defense screen">
+          </div>
+          <div class="store-product-copy">
+            <p class="eyebrow">One-time purchase</p>
+            <h3>Software Ownership</h3>
+            <p class="store-product-description">The SignalBand system for calling pitches, offense, defense, and team messages.</p>
+            <ul>
+              <li>One-time $500 purchase</li>
+              <li>No yearly software subscription</li>
+              <li>Free updates for life of product</li>
+            </ul>
+            <div class="store-price">$500</div>
+            <label><input type="checkbox" name="software" value="1" checked> Include software</label>
+          </div>
+        </article>
+
+        <article class="store-product-card">
+          <div class="store-product-image">
+            <img src="watch-logo-screen.png" alt="Standard SignalBand watch with the SignalBand logo on its screen">
+          </div>
+          <div class="store-product-copy">
+            <p class="eyebrow">Everyday team use</p>
+            <h3>Standard Watch</h3>
+            <p class="store-product-description">A clear, lightweight wrist display for receiving calls from the coach.</p>
+            <ul>
+              <li>Coach or Player mode</li>
+              <li>Charging cable included</li>
+              <li>Works with the SignalBand system</li>
+            </ul>
+            <div class="store-price">$200 <span>each</span></div>
+            <label>Standard watches <input type="number" name="standard" min="0" max="999" step="1" value="0" required></label>
+          </div>
+        </article>
+
+        <article class="store-product-card store-product-featured">
+          <div class="store-product-image">
+            <img src="rugged-signalband-watch.png" alt="Rugged SignalBand watch with a black band and SignalBand logo">
+          </div>
+          <div class="store-product-copy">
+            <p class="eyebrow">Built for the field</p>
+            <h3>Rugged Watch</h3>
+            <p class="store-product-description">A waterproof, more rugged option with about twice the battery life of the Standard Watch.</p>
+            <ul>
+              <li>Waterproof construction</li>
+              <li>About double the battery life</li>
+              <li>Charging cable included</li>
+            </ul>
+            <div class="store-price">$300 <span>each</span></div>
+            <label>Rugged watches <input type="number" name="rugged" min="0" max="999" step="1" value="0" required></label>
+          </div>
+        </article>
+      </div>
+      <section class="order-review" aria-labelledby="order-heading">
+        <h3 id="order-heading">Your order</h3>
+        <div aria-live="polite"><p id="order-summary"></p><p><strong>Subtotal <span id="subtotal"></span></strong> before tax and shipping</p><p id="order-shipping"></p></div>
+        <input type="hidden" name="requestId">
+        <button id="order-action" class="button primary" type="submit" disabled>Review order</button>
+        <p id="order-hint"></p>
+        <noscript>Please enable JavaScript to build your order, or <a href="index.html#contact">contact SignalBand</a>.</noscript>
+      </section>
+      </form>
+    </section>
+
+    <section class="store-help">
+      <div>
+        <p class="eyebrow">Need help choosing?</p>
+        <h2>We can help build the right team package.</h2>
+        <p>Tell us your sport, team size, and the number of watches you need. We can recommend a setup and answer questions before you order.</p>
+      </div>
+      <a class="button secondary" href="index.html#contact">Contact SignalBand</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>SignalBand LLC</span>
+    <span class="footer-links"><a href="pricing.html">Pricing</a><a href="warranty.html">Warranty</a></span>
+    <span>No-subscription electronic pitch calling.</span>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var header = document.querySelector(".site-header");
+      var button = document.querySelector(".menu-toggle");
+      var nav = document.querySelector("#main-navigation");
+      if (!header || !button || !nav) return;
+      button.addEventListener("click", function () {
+        var isOpen = header.classList.toggle("nav-open");
+        button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        button.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      });
+      nav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          header.classList.remove("nav-open");
+          button.setAttribute("aria-expanded", "false");
+        });
+      });
+
+    });
+  </script>
+<script src="store-order.js" defer></script></body>
+</html>
