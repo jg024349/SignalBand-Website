@@ -1980,7 +1980,7 @@ footer a:focus {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 30px;
+    gap: clamp(16px, 1.8vw, 26px);
   }
 
   .site-header nav a,
@@ -1999,8 +1999,8 @@ footer a:focus {
     border: 0;
     color: rgba(255,255,255,.78);
     background: transparent;
-    font-size: 1rem;
-    font-weight: 800;
+    font-size: .96rem;
+    font-weight: 650;
     line-height: 1;
     text-decoration: none;
     letter-spacing: 0;
@@ -2013,6 +2013,10 @@ footer a:focus {
   .site-header nav a:focus,
   .site-header nav a[aria-current="page"] {
     color: #fff;
+  }
+
+  .site-header nav a[aria-current="page"] {
+    box-shadow: inset 0 -2px 0 var(--gold-2);
   }
 }
 
@@ -2571,3 +2575,6 @@ footer a:focus {
 .store-phone-speaker { display: block; width: 38px; height: 4px; margin: 0 auto 6px; border-radius: 5px; background: #667085; }
 .store-phone-screen { height: 206px; overflow: hidden; border-radius: 14px; background: #fff; }
 .software-product-image .store-phone-screen img { display: block; width: 100%; height: 100%; max-width: none; min-height: 0; object-fit: cover; object-position: top center; border-radius: 0; box-shadow: none; }
+@media (max-width: 760px) {
+  .site-header nav a { font-weight: 650; }
+}
