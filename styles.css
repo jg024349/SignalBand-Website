@@ -2578,3 +2578,5 @@ footer a:focus {
 @media (max-width: 760px) {
   .site-header nav a { font-weight: 650; }
 }
+/* Contact form feedback. */
+.cta .contact-status { grid-column: 1 / -1; min-height: 1.5em; margin: 0; color: var(--navy); font-weight: 650; }

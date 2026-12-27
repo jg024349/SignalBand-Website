@@ -306,10 +306,7 @@
         <h2>Ready to test it with your team?</h2>
         <p>Built for coaches who want fast communication, clean execution, and no subscription hanging over the program. Send your info and we will follow up about a demo, pricing, and team setup.</p>
       </div>
-      <form class="contact-form" action="https://formsubmit.co/jamie@signalbandllc.com" method="POST">
-        <input type="hidden" name="_subject" value="New SignalBand demo request">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+      <form class="contact-form" action="/api/contact" method="POST">
         <input type="text" name="_honey" class="honeypot" hidden style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off">
 
         <label>
@@ -333,6 +330,7 @@
           <textarea name="message" rows="4" placeholder="Tell us your sport, age level, and how many watches you may need."></textarea>
         </label>
         <button class="button primary" type="submit">Submit</button>
+        <p id="contact-status" class="contact-status full" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
@@ -342,6 +340,7 @@
     <span class="footer-links"><a href="faq.html">FAQ</a><a href="SignalBand_Battery_Care_Guide.pdf">Battery Care</a><a href="warranty.html">Warranty</a></span>
     <span>No-subscription electronic pitch calling.</span>
   </footer>
+  <script src="contact-form.js" defer></script>
   <script id="mobile-menu-script">
     document.addEventListener("DOMContentLoaded", function () {
       var header = document.querySelector(".site-header");
